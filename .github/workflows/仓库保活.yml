@@ -17,6 +17,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # 关键：用 PAT 检出，后续 push 才会归属到你本人账号，才算“仓库活动”
+          token: ${{ secrets.PAT }}
 
       - name: 更新保活时间戳
         run: |
@@ -36,8 +38,8 @@ jobs:
 
       - name: 提交并推送
         run: |
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
+          git config --local user.email "pdx9999@users.noreply.github.com"
+          git config --local user.name "pdx9999"
 
           git add .github/KEEPALIVE.md
 
